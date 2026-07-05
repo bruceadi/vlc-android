@@ -70,6 +70,7 @@ android {
     buildTypes {
         release {
             proguardFile 'proguard.cfg'
+            proguardFile 'proguard-tinyb.cfg'
             buildConfigField "boolean", "BETA", isBeta()
             resValue 'string', 'benchmark_package_name', 'org.videolan.vlcbenchmark'
         }
@@ -154,6 +155,10 @@ task generateSources(type: Jar) {
 }
 
 dependencies {
+    // TinyB AAR (native VAT backend)
+    api(name: 'TinyB-release', ext: 'aar')
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
     devApi "org.videolan.android:libvlc-all:$rootProject.ext.libvlcVersion"
     devApi "org.videolan.android:medialibrary-all:$rootProject.ext.medialibraryVersion"
     debugApi "org.videolan.android:libvlc-all:$rootProject.ext.libvlcVersion"

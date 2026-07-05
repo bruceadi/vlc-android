@@ -9,6 +9,17 @@ plugins {
     id("com.android.settings") version '8.13.2'
 }
 
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        flatDir {
+            dirs "${rootDir}/application/vlc-android/libs"
+        }
+    }
+}
+
 def vlcMajorVersion = hasProperty('forceVlc4') && getProperty('forceVlc4') ? 4 : 3
 
 android {

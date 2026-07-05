@@ -150,6 +150,7 @@ const val ID_ALL_TVSHOWS = 15L
 const val ID_SPONSOR = 16L
 const val ID_PIN_LOCK = 17L
 const val ID_REMOTE_ACCESS = 18L
+const val ID_ONLINE_MEDIA = 19L
 const val CATEGORY_NOW_PLAYING = 20L
 const val CATEGORY_NOW_PLAYING_PAUSED = 28L
 const val CATEGORY_ARTISTS = 21L

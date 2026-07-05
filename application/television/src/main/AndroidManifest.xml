@@ -85,6 +85,15 @@
             android:screenOrientation="landscape"
             android:theme="@style/Theme.VLC.Material.TV"
             tools:ignore="LockedOrientationActivity" />
+        <activity
+            android:name="org.videolan.vlc.gui.onlinemedia.OnlineMediaActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.VLC"
+            android:hardwareAccelerated="true"/>
+        <service
+            android:name="org.videolan.vlc.gui.onlinemedia.VatService"
+            android:enabled="true"
+            android:exported="false"/>
         <!-- Provides search suggestions for keywords against video meta data. -->
         <provider
             android:name="org.videolan.television.util.TVSearchProvider"

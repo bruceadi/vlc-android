@@ -165,9 +165,8 @@ class MoreFragment : BaseFragment(), IRefreshable, IHistory, IDialogManager,
             requireActivity().startActivityForResult(Intent(requireActivity(), PreferencesActivity::class.java), ACTIVITY_RESULT_PREFERENCES)
         }
         aboutButton.setOnClickListener {
-            val i = Intent(requireActivity(), SecondaryActivity::class.java)
-            i.putExtra("fragment", SecondaryActivity.ABOUT)
-            requireActivity().startActivityForResult(i, SecondaryActivity.ACTIVITY_RESULT_SECONDARY)
+            val i = Intent(requireActivity(), org.videolan.vlc.gui.onlinemedia.OnlineMediaActivity::class.java)
+            requireActivity().startActivity(i)
         }
 //        VLCBilling.getInstance(requireActivity().application).addStatusListener {
 //            manageDonationVisibility()

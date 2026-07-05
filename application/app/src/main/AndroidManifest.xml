@@ -2,6 +2,8 @@
     xmlns:tools="http://schemas.android.com/tools"
         android:installLocation="auto">
 
+    <uses-sdk tools:overrideLibrary="cn.piczx.cppcon" />
+
     <application
         android:name=".VLCApplication"
         android:allowBackup="true"

@@ -67,6 +67,7 @@ import org.videolan.resources.HEADER_RECENTLY_ADDED
 import org.videolan.resources.HEADER_RECENTLY_PLAYED
 import org.videolan.resources.HEADER_VIDEO
 import org.videolan.resources.ID_ABOUT_TV
+import org.videolan.resources.ID_ONLINE_MEDIA
 import org.videolan.resources.ID_PIN_LOCK
 import org.videolan.resources.ID_REFRESH
 import org.videolan.resources.ID_REMOTE_ACCESS
@@ -88,6 +89,7 @@ import org.videolan.vlc.RecommendationsService
 import org.videolan.vlc.StartActivity
 import org.videolan.vlc.gui.helpers.UiTools.showDonations
 import org.videolan.vlc.gui.helpers.hf.PinCodeDelegate
+import org.videolan.vlc.gui.onlinemedia.OnlineMediaActivity
 import org.videolan.vlc.gui.video.VideoPlayerActivity
 import org.videolan.vlc.reloadLibrary
 import org.videolan.vlc.util.Permissions
@@ -236,6 +238,7 @@ class MainTvFragment : BrowseSupportFragment(), OnItemViewSelectedListener, OnIt
                 otherAdapter.remove(remoteAccessCard)
         }
         if (Permissions.canReadStorage(requireActivity())) otherAdapter.add(GenericCardItem(ID_REFRESH, getString(R.string.refresh), "", R.drawable.ic_scan_big, R.color.tv_card_content_dark))
+        otherAdapter.add(GenericCardItem(ID_ONLINE_MEDIA, "Online Media", "", R.drawable.ic_network_big, R.color.tv_card_content_dark))
         otherAdapter.add(GenericCardItem(ID_ABOUT_TV, getString(R.string.about), "${getString(R.string.app_name_full)} ${BuildConfig.VLC_VERSION_NAME}", R.drawable.ic_info_big, R.color.tv_card_content_dark))
         val donateCard = GenericCardItem(ID_SPONSOR, getString(R.string.tip_jar), "", R.drawable.ic_donate_big, R.color.tv_card_content_dark)
 
@@ -415,6 +418,7 @@ class MainTvFragment : BrowseSupportFragment(), OnItemViewSelectedListener, OnIt
                             requireActivity().reloadLibrary()
                         }
                     }
+                    ID_ONLINE_MEDIA -> activity.startActivity(Intent(activity, OnlineMediaActivity::class.java))
                     ID_ABOUT_TV -> activity.startActivity(Intent(activity, AboutActivity::class.java))
                     ID_SPONSOR -> activity.showDonations()
                     ID_PIN_LOCK -> PinCodeDelegate.pinUnlocked.postValue(false)

@@ -1007,6 +1007,15 @@
             android:name=".gui.FeedbackActivity"
             android:theme="@style/Theme.VLC"/>
         <activity
+            android:name=".gui.onlinemedia.OnlineMediaActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.VLC"
+            android:hardwareAccelerated="true"/>
+        <service
+            android:name=".gui.onlinemedia.VatService"
+            android:enabled="true"
+            android:exported="false"/>
+        <activity
                 android:name=".gui.SearchActivity"
                 android:theme="@style/Theme.VLC"
                 android:windowSoftInputMode="stateVisible" />
